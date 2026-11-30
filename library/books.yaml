@@ -1290,7 +1290,7 @@ books:
     year_read: 2026
     categories: [Technology]
     medium: paperback
-    in_progress: true
+    in_progress: false
     ranking: null
     notes: "The Hidden Language of Computer Hardware and Software."
 
