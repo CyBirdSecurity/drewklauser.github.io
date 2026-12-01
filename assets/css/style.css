@@ -1061,3 +1061,6 @@ strong { font-weight: 700; color: var(--c-text); }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Certifications strip sits under the Current Role strip */
+.current-role.certifications { margin-top: 14px; }
