@@ -3,786 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <meta name="description" content="MyFi — a personal finance and retirement dashboard by Drew Klauser. Self-host the open-source MyFi-OS with Docker, or join the waitlist for the hosted version, free during early access." />
-  <meta property="og:title" content="MyFi | Open-Source &amp; Hosted Personal Finance Dashboard" />
-  <meta property="og:description" content="Unify every account, track investments, and project your wealth through retirement. Self-host it free from GitHub, or join the waitlist for hosted MyFi." />
+  <meta name="description" content="MyFi brings every account into one place, tracks your investments, and projects your wealth through retirement. Request access to hosted MyFi, or self-host the open-source MyFi-OS with Docker." />
+  <meta property="og:title" content="MyFi | Know exactly where you stand" />
+  <meta property="og:description" content="Every account in one place, live investment tracking, and retirement forecasting to age 100. Hosted by invitation, or self-hosted and open source." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://drewklauser.com/myfi" />
-  <title>MyFi | Open-Source &amp; Hosted Personal Finance Dashboard</title>
+  <meta property="og:image" content="https://drewklauser.com/myfi/dashboard-light.webp" />
+  <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#11100E" media="(prefers-color-scheme: dark)" />
+  <title>MyFi | Personal finance and retirement dashboard</title>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23163C25'/><text y='22' x='6' font-size='16' font-family='Georgia, serif' fill='white'>DK</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2317140F'/><g fill='%23F8F7F4'><rect x='7' y='17' width='4.5' height='8' rx='1'/><rect x='13.75' y='12' width='4.5' height='13' rx='1'/><rect x='20.5' y='7' width='4.5' height='18' rx='1'/></g></svg>" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Same theme choice as the demo: saved toggle, else the system setting.
+       Runs before paint so dark mode doesn't flash light first. -->
+  <script>
+    (function () {
+      var t;
+      try { t = (JSON.parse(localStorage.getItem('myfi-theme') || '{}').state || {}).theme; } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
 
-  <link rel="stylesheet" href="../assets/css/style.css" />
-  <link rel="stylesheet" href="../assets/css/myfi.css" />
+  <link rel="preload" href="demo/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- demo/ is built from the MyFi repo (web: npm run build:embed). It carries
+       the app's design tokens, Geist and Tailwind utilities used on this page. -->
+  <link rel="stylesheet" href="demo/myfi-demo.css" />
+  <link rel="stylesheet" href="myfi.css" />
+  <script type="module" src="demo/myfi-demo.js"></script>
 </head>
-<body>
+<body class="min-h-screen bg-canvas text-text-primary">
 
-  <!-- ── Navbar ──────────────────────────────────────────────── -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="Drew Klauser home">
-        <span class="nav-logo-text">Drew<span class="nav-logo-dot">.</span>Klauser</span>
-      </a>
-
-      <ul class="nav-links" id="navLinks" role="list">
-        <li><a href="#demo" class="nav-link">Demo</a></li>
-        <li><a href="#features" class="nav-link">Features</a></li>
-        <li><a href="#compare" class="nav-link">Hosted vs. Self-hosted</a></li>
-        <li><a href="https://github.com/CyBirdSecurity/MyFi-OS" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://myfi.drewklauser.com" class="btn btn-nav" target="_blank" rel="noopener noreferrer">Join Waitlist</a></li>
-      </ul>
-
-      <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ── Hero ───────────────────────────────────────────────── -->
-  <section class="hero" id="hero" aria-label="MyFi introduction">
-    <div class="container hero-container">
-      <div class="hero-content reveal">
-        <p class="hero-eyebrow">Open Source &middot; Hosted Early Access</p>
-
-        <h1 class="hero-title">
-          <span class="title-line">Every account.</span>
-          <span class="title-line accent-text">One net worth.</span>
-        </h1>
-
-        <p class="hero-description">
-          MyFi is a personal finance dashboard that unifies every account, tracks your
-          investments, and projects your wealth through retirement with Monte Carlo
-          forecasting, withdrawal planning, and side-by-side scenarios. Run it yourself,
-          free and open source, or let me host it for you &mdash; the hosted version is
-          free during invite-only early access.
-        </p>
-
-        <div class="hero-ctas">
-          <a href="https://myfi.drewklauser.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            Join the Hosted Waitlist
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="https://github.com/CyBirdSecurity/MyFi-OS" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            Self-host on GitHub
-          </a>
-        </div>
-        <p class="hero-subcta"><a href="#demo" class="link-arrow">Or try the demo on sample data</a></p>
+  <!-- Nav -->
+  <header class="sticky top-0 z-10 border-b border-border-default bg-canvas/90 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-3">
+      <div class="flex min-w-0 items-center gap-3">
+        <a href="#top" class="flex items-center gap-2.5" aria-label="MyFi, back to top">
+          <svg viewBox="0 0 32 32" class="mf-logo h-8 w-8" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><g class="mf-logo-bars"><rect x="7" y="17" width="4.5" height="8" rx="1"/><rect x="13.75" y="12" width="4.5" height="13" rx="1"/><rect x="20.5" y="7" width="4.5" height="18" rx="1"/></g></svg>
+          <span class="text-xl font-bold tracking-tight text-accent-text">MyFi</span>
+        </a>
+        <a href="/" class="mf-byline text-xs text-text-tertiary transition-colors duration-150 hover:text-text-primary">by Drew Klauser</a>
       </div>
-
-      <div class="hero-visual reveal" aria-hidden="true">
-        <div class="networth-card">
-          <div class="nc-head">
-            <span class="nc-label">Net Worth</span>
-            <span class="nc-badge"><span class="status-dot"></span>Sample data</span>
-          </div>
-          <p class="nc-value">$284,510<span class="delta">&#9650; 4.2%</span></p>
-          <div class="nc-donut-row">
-            <div class="nc-donut" style="background: conic-gradient(var(--c-accent) 0% 46%, rgba(22,60,37,0.55) 46% 70%, rgba(22,60,37,0.25) 70% 100%);"></div>
-            <div class="nc-legend">
-              <span class="nc-legend-item"><span class="nc-legend-dot" style="background:var(--c-accent)"></span>Tax-Deferred <strong>46%</strong></span>
-              <span class="nc-legend-item"><span class="nc-legend-dot" style="background:rgba(22,60,37,0.55)"></span>Taxable <strong>24%</strong></span>
-              <span class="nc-legend-item"><span class="nc-legend-dot" style="background:rgba(22,60,37,0.25)"></span>Tax-Free <strong>30%</strong></span>
-            </div>
-          </div>
-          <div class="nc-rows">
-            <div class="nc-row"><span class="k">Accounts linked</span><span class="v">8</span></div>
-            <div class="nc-row"><span class="k">Projected at 65</span><span class="v">$1.84M</span></div>
-          </div>
-        </div>
+      <div class="flex items-center gap-2">
+        <button type="button" data-myfi-theme-toggle class="mf-icon-btn" aria-label="Switch between light and dark mode" title="Light / dark">
+          <span class="mf-when-light"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"></path></svg></span><span class="mf-when-dark"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"></path></svg></span>
+        </button>
+        <a href="https://github.com/CyBirdSecurity/MyFi-OS" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-secondary mf-btn-sm mf-hide-xs">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"></path></svg><span>GitHub</span>
+        </a>
+        <a href="https://myfi.drewklauser.com" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-primary mf-btn-sm">Request Access</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ── Demo ───────────────────────────────────────────────── -->
-  <section class="section" id="demo" aria-label="Simulated product demo">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Simulated Demo</p>
-        <h2 class="section-title">See it in action,<br/><span class="accent-text">with sample data.</span></h2>
-        <p class="section-sub">Click through the sidebar to explore every section. Hosted and self-hosted MyFi run the same app, so this is what you get either way.</p>
-      </div>
-
-      <div class="myfi-app-demo reveal">
-        <div class="mfd-chrome" aria-hidden="true">
-          <span class="mfd-dot"></span>
-          <span class="mfd-dot"></span>
-          <span class="mfd-dot"></span>
-          <span class="mfd-url">myfi.drewklauser.com</span>
-        </div>
-
-        <div class="mfd-body">
-          <nav class="mfd-sidebar" aria-label="Demo sections">
-            <div class="mfd-logo">MyFi</div>
-
-            <button class="mfd-nav-btn active" data-tab="mfd-dashboard">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-              <span>Dashboard</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-accounts">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 10v11"/><path d="M16 10v11"/><path d="M3 21h18"/></svg>
-              <span>Accounts</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-holdings">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="0.5"/><rect x="10" y="7" width="4" height="14" rx="0.5"/><rect x="17" y="3" width="4" height="18" rx="0.5"/></svg>
-              <span>Holdings</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-forecast">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 5"/><polyline points="15 5 21 5 21 11"/></svg>
-              <span>Forecast</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-retirement">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0z"/><line x1="12" y1="11" x2="12" y2="19"/><path d="M9 19a3 3 0 0 0 6 0"/></svg>
-              <span>Retirement</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-scenarios">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2V16a2 2 0 0 0 2 2h8"/></svg>
-              <span>Scenarios</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-goals">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.75"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
-              <span>Goals</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-budget">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-3"/><path d="M3 7V6a2 2 0 0 1 2-2h12"/><path d="M21 14h-4a2 2 0 0 1 0-4h4a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1z"/></svg>
-              <span>Budget</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-taxes">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><path d="M6 2h12v19l-3-2-3 2-3-2-3 2V2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></svg>
-              <span>Taxes</span>
-            </button>
-            <button class="mfd-nav-btn" data-tab="mfd-import">
-              <svg class="mfd-nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 17 15 14"/></svg>
-              <span>Import</span>
-            </button>
-          </nav>
-
-          <div class="mfd-main">
-            <div class="mfd-main-head">
-              <h3 class="mfd-main-title" id="mfd-title">Dashboard</h3>
-              <p class="mfd-main-sub" id="mfd-subtitle">Your financial snapshot</p>
-            </div>
-
-            <!-- Dashboard panel -->
-            <div class="mfd-panel active" id="mfd-dashboard">
-              <div class="mfd-stat-grid3">
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Net Worth</p>
-                  <p class="mfd-card-value">$284,510</p>
-                  <p class="mfd-card-sub mfd-text-positive">+$6,842 this month</p>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Total Assets</p>
-                  <p class="mfd-card-value">$312,200</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">8 accounts</p>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Liabilities</p>
-                  <p class="mfd-card-value">$27,690</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">2 accounts</p>
-                </div>
-              </div>
-
-              <div class="mfd-grid-3-2">
-                <div class="mfd-card">
-                  <p class="mfd-panel-label">Net Worth — 12 months</p>
-                  <svg viewBox="0 0 100 100" width="100%" height="96" preserveAspectRatio="none" aria-label="Net worth over the last 12 months">
-                    <defs>
-                      <linearGradient id="mfdAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#1F6C9F" stop-opacity="0.35"/>
-                        <stop offset="100%" stop-color="#1F6C9F" stop-opacity="0"/>
-                      </linearGradient>
-                    </defs>
-                    <polygon points="0.00,90.00 9.09,81.35 18.18,74.86 27.27,78.11 36.36,68.38 45.45,59.73 54.55,52.16 63.64,44.59 72.73,35.95 81.82,27.30 90.91,17.57 100.00,10.00 100.00,100 0,100" fill="url(#mfdAreaGrad)"/>
-                    <polyline points="0.00,90.00 9.09,81.35 18.18,74.86 27.27,78.11 36.36,68.38 45.45,59.73 54.55,52.16 63.64,44.59 72.73,35.95 81.82,27.30 90.91,17.57 100.00,10.00" fill="none" stroke="#1F6C9F" stroke-width="2"/>
-                  </svg>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-panel-label">Allocation</p>
-                  <div class="mfd-allocation-row">
-                    <div class="mfd-allocation-head"><span class="mfd-text-secondary">Equities</span><span>62%</span></div>
-                    <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-accent" style="width:62%"></div></div>
-                  </div>
-                  <div class="mfd-allocation-row">
-                    <div class="mfd-allocation-head"><span class="mfd-text-secondary">Bonds</span><span>14%</span></div>
-                    <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-positive" style="width:14%"></div></div>
-                  </div>
-                  <div class="mfd-allocation-row">
-                    <div class="mfd-allocation-head"><span class="mfd-text-secondary">Cash</span><span>9%</span></div>
-                    <div class="mfd-bar-track"><div class="mfd-bar-fill" style="width:9%; background: var(--mfd-text-muted);"></div></div>
-                  </div>
-                  <div class="mfd-allocation-row">
-                    <div class="mfd-allocation-head"><span class="mfd-text-secondary">Crypto</span><span>8%</span></div>
-                    <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-warning" style="width:8%"></div></div>
-                  </div>
-                  <div class="mfd-allocation-row">
-                    <div class="mfd-allocation-head"><span class="mfd-text-secondary">Real Estate</span><span>7%</span></div>
-                    <div class="mfd-bar-track"><div class="mfd-bar-fill" style="width:7%; background: var(--mfd-text-tertiary);"></div></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mfd-list">
-                <p class="mfd-list-head">Accounts</p>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">Fidelity 401(k)</p><p class="mfd-row-sub">Tax-Deferred</p></div><p class="mfd-row-value">$142,800</p></div>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">Fidelity Roth IRA</p><p class="mfd-row-sub">Tax-Free</p></div><p class="mfd-row-value">$58,400</p></div>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">Vanguard Brokerage</p><p class="mfd-row-sub">Taxable</p></div><p class="mfd-row-value">$47,200</p></div>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">Marcus HY Savings</p><p class="mfd-row-sub">Taxable</p></div><p class="mfd-row-value">$22,800</p></div>
-              </div>
-            </div>
-
-            <!-- Accounts panel -->
-            <div class="mfd-panel" id="mfd-accounts">
-              <div class="mfd-list">
-                <div class="mfd-list-head">
-                  <span>8 accounts &middot; 2 owners</span>
-                  <button class="mfd-btn-ink" type="button">+ Add account</button>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Chase Checking</p><p class="mfd-row-sub">Checking &middot; Taxable</p></div></div>
-                  <div class="mfd-row-left"><span class="mfd-edit-affordance">Edit</span><p class="mfd-row-value">$6,140</p></div>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Marcus HY Savings</p><p class="mfd-row-sub">Savings &middot; Taxable</p></div></div>
-                  <div class="mfd-row-left"><span class="mfd-edit-affordance">Edit</span><p class="mfd-row-value">$22,800</p></div>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Fidelity 401(k)</p><p class="mfd-row-sub">Retirement &middot; Tax-Deferred</p></div></div>
-                  <p class="mfd-row-value">$142,800</p>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Fidelity Roth IRA</p><p class="mfd-row-sub">Retirement &middot; Tax-Free</p></div></div>
-                  <p class="mfd-row-value">$58,400</p>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Vanguard Brokerage</p><p class="mfd-row-sub">Brokerage &middot; Taxable</p></div></div>
-                  <p class="mfd-row-value">$47,200</p>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div style="display:flex; align-items:center; gap:6px;"><p class="mfd-row-name">Vanguard Roth IRA</p><span class="mfd-pill mfd-pill--warning">Partner</span></div></div>
-                  <p class="mfd-row-value">$34,860</p>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Chase Visa</p><p class="mfd-row-sub">Credit Card &middot; Taxable</p></div></div>
-                  <p class="mfd-row-value mfd-text-negative">&minus;$3,690</p>
-                </div>
-                <div class="mfd-list-row">
-                  <div class="mfd-row-left"><div><p class="mfd-row-name">Toyota Auto Loan</p><p class="mfd-row-sub">Auto Loan &middot; Taxable</p></div></div>
-                  <p class="mfd-row-value mfd-text-negative">&minus;$24,000</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Holdings panel -->
-            <div class="mfd-panel" id="mfd-holdings">
-              <div class="mfd-list">
-                <table class="mfd-table">
-                  <thead>
-                    <tr><th>Ticker</th><th>Name</th><th>Shares</th><th>Price</th><th>Value</th><th>G/L</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td class="mfd-ticker">VTI</td><td>Vanguard Total Market ETF</td><td>142</td><td>$248.30</td><td>$35,255</td><td class="mfd-text-positive">+18.2%</td></tr>
-                    <tr><td class="mfd-ticker">AAPL</td><td>Apple Inc.</td><td>85</td><td>$189.40</td><td>$16,099</td><td class="mfd-text-positive">+30.4%</td></tr>
-                    <tr><td class="mfd-ticker">MSFT</td><td>Microsoft Corp.</td><td>40</td><td>$412.70</td><td>$16,508</td><td class="mfd-text-positive">+32.9%</td></tr>
-                    <tr><td class="mfd-ticker">BND</td><td>Vanguard Total Bond ETF</td><td>220</td><td>$73.10</td><td>$16,082</td><td class="mfd-text-negative">&minus;5.6%</td></tr>
-                    <tr><td class="mfd-ticker">BTC</td><td>Bitcoin</td><td>0.42</td><td>$64,200</td><td>$26,964</td><td class="mfd-text-positive">+68.9%</td></tr>
-                    <tr><td class="mfd-ticker">VXUS</td><td>Vanguard Total Intl ETF</td><td>180</td><td>$61.80</td><td>$11,124</td><td class="mfd-text-positive">+10.6%</td></tr>
-                  </tbody>
-                </table>
-                <div class="mfd-table-total"><span class="mfd-text-tertiary">Total Portfolio Value</span><span class="mfd-row-value">$122,032</span></div>
-              </div>
-            </div>
-
-            <!-- Forecast panel -->
-            <div class="mfd-panel" id="mfd-forecast">
-              <div class="mfd-scenario-row">
-                <button class="mfd-scenario-btn active" data-scenario="base">Base</button>
-                <button class="mfd-scenario-btn" data-scenario="optimistic">Optimistic (+2%)</button>
-                <button class="mfd-scenario-btn" data-scenario="pessimistic">Pessimistic (&minus;2%)</button>
-              </div>
-              <div class="mfd-forecast-chart">
-                <svg viewBox="0 0 100 95" width="100%" height="176" preserveAspectRatio="none" aria-label="Projected net worth to age 100 under base, optimistic, and pessimistic scenarios">
-                  <line x1="0" y1="88" x2="100" y2="88" style="stroke:var(--mfd-border)" stroke-width="0.5"/>
-                  <line x1="0" y1="62" x2="100" y2="62" style="stroke:var(--mfd-border)" stroke-width="0.5"/>
-                  <line x1="0" y1="36" x2="100" y2="36" style="stroke:var(--mfd-border)" stroke-width="0.5"/>
-                  <line x1="0" y1="10" x2="100" y2="10" style="stroke:var(--mfd-border)" stroke-width="0.5"/>
-                  <line x1="66.67" y1="10" x2="66.67" y2="90" stroke="#1F6C9F" stroke-width="0.5" stroke-dasharray="2,2"/>
-                  <path id="mfd-path-pessimistic" d="M 0.00 80.23 L 4.76 79.33 L 9.52 78.39 L 14.29 77.39 L 19.05 76.35 L 23.81 75.25 L 28.57 74.09 L 33.33 72.88 L 38.10 71.60 L 42.86 70.25 L 47.62 68.84 L 52.38 67.35 L 57.14 65.78 L 61.90 64.13 L 66.67 62.40 L 71.43 60.58 L 76.19 58.66 L 80.95 56.64 L 85.71 54.52 L 90.48 52.28 L 95.24 49.93 L 100.00 47.46" fill="none" stroke="#9F2F2D" stroke-width="1.2" opacity="0.3"/>
-                  <path id="mfd-path-base" d="M 0.00 80.23 L 4.76 79.17 L 9.52 78.05 L 14.29 76.84 L 19.05 75.54 L 23.81 74.15 L 28.57 72.66 L 33.33 71.06 L 38.10 69.35 L 42.86 67.51 L 47.62 65.55 L 52.38 63.44 L 57.14 61.18 L 61.90 58.75 L 66.67 56.15 L 71.43 53.37 L 76.19 50.38 L 80.95 47.18 L 85.71 43.75 L 90.48 40.07 L 95.24 36.13 L 100.00 31.90" fill="none" stroke="#1F6C9F" stroke-width="1.5" opacity="1"/>
-                  <path id="mfd-path-optimistic" d="M 0.00 80.23 L 4.76 79.02 L 9.52 77.70 L 14.29 76.26 L 19.05 74.69 L 23.81 72.97 L 28.57 71.09 L 33.33 69.04 L 38.10 66.81 L 42.86 64.36 L 47.62 61.70 L 52.38 58.78 L 57.14 55.60 L 61.90 52.13 L 66.67 48.34 L 71.43 44.20 L 76.19 39.67 L 80.95 34.74 L 85.71 29.34 L 90.48 23.45 L 95.24 17.02 L 100.00 10.00" fill="none" stroke="#346538" stroke-width="1.2" opacity="0.3"/>
-                </svg>
-                <div class="mfd-forecast-axis">
-                  <span>2026</span>
-                  <span class="mfd-text-accent">&uarr; Retire 2040</span>
-                  <span>2048</span>
-                </div>
-              </div>
-              <div class="mfd-stat-grid3" style="margin-top:12px; margin-bottom:0;">
-                <div class="mfd-card" style="text-align:center;">
-                  <p class="mfd-card-label">At Retirement</p>
-                  <p class="mfd-card-value mfd-text-accent" id="mfd-forecast-retire">$1.16M</p>
-                </div>
-                <div class="mfd-card" style="text-align:center;">
-                  <p class="mfd-card-label">At Age 80</p>
-                  <p class="mfd-card-value mfd-text-accent" id="mfd-forecast-80">$1.62M</p>
-                </div>
-                <div class="mfd-card" style="text-align:center;">
-                  <p class="mfd-card-label">At Age 100</p>
-                  <p class="mfd-card-value mfd-text-accent" id="mfd-forecast-100">$2.05M</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Retirement panel -->
-            <div class="mfd-panel" id="mfd-retirement">
-              <div class="mfd-stat-grid3">
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Portfolio at Retirement</p>
-                  <p class="mfd-card-value">$1.16M</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">from Forecast, base case</p>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Safe Monthly Income</p>
-                  <p class="mfd-card-value mfd-text-accent">$3,867</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">at a 4% withdrawal rate</p>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Social Security</p>
-                  <p class="mfd-card-value">Age 67</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">$2,180/mo estimated benefit</p>
-                </div>
-              </div>
-              <div class="mfd-list">
-                <p class="mfd-list-head">Withdrawal Strategies</p>
-                <table class="mfd-rate-table">
-                  <thead>
-                    <tr><th>Strategy</th><th>Rate</th><th>Monthly Income</th><th>Portfolio Lasts Until</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Conservative</td><td>3%</td><td>$2,900/mo</td><td class="mfd-text-positive">Age 100+</td></tr>
-                    <tr><td>Safe Withdrawal (4% rule)</td><td>4%</td><td>$3,867/mo</td><td class="mfd-text-positive">Age 100+</td></tr>
-                    <tr><td>Moderate</td><td>5%</td><td>$4,833/mo</td><td class="mfd-text-warning">Age 89</td></tr>
-                    <tr><td>Aggressive</td><td>6%</td><td>$5,800/mo</td><td class="mfd-text-negative">Age 81</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Scenarios panel -->
-            <div class="mfd-panel" id="mfd-scenarios">
-              <div class="mfd-scenario-compare">
-                <div class="mfd-compare-card mfd-compare-card--baseline">
-                  <div class="mfd-compare-head">
-                    <span class="mfd-compare-name">Current Plan <span class="mfd-pill mfd-pill--accent">Baseline</span></span>
-                  </div>
-                  <div class="mfd-compare-params">
-                    <span>Retire at <strong>65</strong></span>
-                    <span>Save <strong>$1,800</strong>/mo</span>
-                    <span><strong>7%</strong> return</span>
-                  </div>
-                  <div class="mfd-compare-foot">
-                    <span class="mfd-text-tertiary" style="font-size:11px;">Projected net worth</span>
-                    <span class="mfd-compare-value">$1.84M</span>
-                  </div>
-                </div>
-                <div class="mfd-compare-card">
-                  <div class="mfd-compare-head">
-                    <span class="mfd-compare-name">Retire Early</span>
-                  </div>
-                  <div class="mfd-compare-params">
-                    <span>Retire at <strong>58</strong></span>
-                    <span>Save <strong>$2,400</strong>/mo</span>
-                    <span><strong>7%</strong> return</span>
-                  </div>
-                  <div class="mfd-compare-foot">
-                    <span class="mfd-text-tertiary" style="font-size:11px;">Projected net worth</span>
-                    <span><span class="mfd-compare-value">$1.52M</span> <span class="mfd-compare-delta mfd-text-negative">&minus;$320K vs. current</span></span>
-                  </div>
-                </div>
-                <div class="mfd-compare-card">
-                  <div class="mfd-compare-head">
-                    <span class="mfd-compare-name">Max Contributions</span>
-                  </div>
-                  <div class="mfd-compare-params">
-                    <span>Retire at <strong>65</strong></span>
-                    <span>Save <strong>$3,000</strong>/mo</span>
-                    <span><strong>7%</strong> return</span>
-                  </div>
-                  <div class="mfd-compare-foot">
-                    <span class="mfd-text-tertiary" style="font-size:11px;">Projected net worth</span>
-                    <span><span class="mfd-compare-value">$2.31M</span> <span class="mfd-compare-delta mfd-text-positive">+$470K vs. current</span></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Goals panel -->
-            <div class="mfd-panel" id="mfd-goals">
-              <div class="mfd-goal-card">
-                <div class="mfd-goal-head"><span class="mfd-goal-name">Emergency Fund</span><span class="mfd-goal-pct">75%</span></div>
-                <div class="mfd-goal-track"><div class="mfd-goal-fill mfd-swatch-accent" style="width:75%"></div></div>
-                <div class="mfd-goal-foot"><span>$22,400</span><span>of $30,000</span></div>
-              </div>
-              <div class="mfd-goal-card">
-                <div class="mfd-goal-head"><span class="mfd-goal-name">Home Down Payment</span><span class="mfd-goal-pct">59%</span></div>
-                <div class="mfd-goal-track"><div class="mfd-goal-fill" style="width:59%; background: var(--mfd-text-tertiary);"></div></div>
-                <div class="mfd-goal-foot"><span>$47,200</span><span>of $80,000</span></div>
-              </div>
-              <div class="mfd-goal-card">
-                <div class="mfd-goal-head">
-                  <span class="mfd-goal-name" style="display:inline-flex; align-items:center; gap:8px;">Max Roth IRA 2026 <span class="mfd-pill mfd-pill--positive">Achieved</span></span>
-                  <span class="mfd-goal-pct">100%</span>
-                </div>
-                <div class="mfd-goal-track"><div class="mfd-goal-fill mfd-swatch-positive" style="width:100%"></div></div>
-                <div class="mfd-goal-foot"><span>$7,000</span><span>of $7,000</span></div>
-              </div>
-              <div class="mfd-goal-card">
-                <div class="mfd-goal-head"><span class="mfd-goal-name">Early Retirement</span><span class="mfd-goal-pct">19%</span></div>
-                <div class="mfd-goal-track"><div class="mfd-goal-fill mfd-swatch-warning" style="width:19%"></div></div>
-                <div class="mfd-goal-foot"><span>$284,510</span><span>of $1.5M</span></div>
-              </div>
-            </div>
-
-            <!-- Budget panel -->
-            <div class="mfd-panel" id="mfd-budget">
-              <div class="mfd-stat-grid3">
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Spent</p>
-                  <p class="mfd-card-value mfd-text-negative">$3,842</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">this month</p>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Income</p>
-                  <p class="mfd-card-value">$5,000</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">this month</p>
-                </div>
-                <div class="mfd-card">
-                  <p class="mfd-card-label">Saved</p>
-                  <p class="mfd-card-value mfd-text-positive">$1,158</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">23% savings rate</p>
-                </div>
-              </div>
-              <div class="mfd-list">
-                <p class="mfd-list-head">Spending by Category</p>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Housing</span><span class="mfd-row-value">$1,850 <span class="mfd-text-tertiary">48%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-accent" style="width:100%"></div></div>
-                </div>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Food &amp; Dining</span><span class="mfd-row-value">$640 <span class="mfd-text-tertiary">17%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill" style="width:35%; background: var(--mfd-text-secondary);"></div></div>
-                </div>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Shopping</span><span class="mfd-row-value">$485 <span class="mfd-text-tertiary">13%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-warning" style="width:26%"></div></div>
-                </div>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Transport</span><span class="mfd-row-value">$320 <span class="mfd-text-tertiary">8%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill" style="width:17%; background: var(--mfd-text-tertiary);"></div></div>
-                </div>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Health</span><span class="mfd-row-value">$195 <span class="mfd-text-tertiary">5%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-positive" style="width:11%"></div></div>
-                </div>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Entertainment</span><span class="mfd-row-value">$142 <span class="mfd-text-tertiary">4%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill mfd-swatch-negative" style="width:8%"></div></div>
-                </div>
-                <div class="mfd-list-row" style="flex-direction:column; align-items:stretch; gap:6px;">
-                  <div style="display:flex; justify-content:space-between;"><span class="mfd-row-name">Other</span><span class="mfd-row-value">$210 <span class="mfd-text-tertiary">5%</span></span></div>
-                  <div class="mfd-bar-track"><div class="mfd-bar-fill" style="width:11%; background: var(--mfd-text-muted);"></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Taxes panel -->
-            <div class="mfd-panel" id="mfd-taxes">
-              <div class="mfd-card" style="margin-bottom:12px;">
-                <p class="mfd-panel-label">Tax Treatment &mdash; <span class="mfd-row-value" style="font-weight:700;">$312,200</span> total assets</p>
-                <div class="mfd-stack-bar">
-                  <div class="mfd-swatch-positive" style="width:30%"></div>
-                  <div class="mfd-swatch-accent" style="width:46%"></div>
-                  <div class="mfd-swatch-warning" style="width:24%"></div>
-                </div>
-                <div class="mfd-stack-legend">
-                  <span class="mfd-legend-chip"><span class="mfd-legend-swatch mfd-swatch-positive"></span>Free 30%</span>
-                  <span class="mfd-legend-chip"><span class="mfd-legend-swatch mfd-swatch-accent"></span>Deferred 46%</span>
-                  <span class="mfd-legend-chip"><span class="mfd-legend-swatch mfd-swatch-warning"></span>Taxable 24%</span>
-                </div>
-              </div>
-              <div class="mfd-stat-grid3">
-                <div class="mfd-card">
-                  <span class="mfd-pill mfd-pill--positive">Tax-Free</span>
-                  <p class="mfd-card-value mfd-text-positive" style="margin-top:8px;">$93,260</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">2 Roth IRAs</p>
-                </div>
-                <div class="mfd-card">
-                  <span class="mfd-pill mfd-pill--accent">Tax-Deferred</span>
-                  <p class="mfd-card-value mfd-text-accent" style="margin-top:8px;">$142,800</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">401(k)</p>
-                </div>
-                <div class="mfd-card">
-                  <span class="mfd-pill mfd-pill--warning">Taxable</span>
-                  <p class="mfd-card-value mfd-text-warning" style="margin-top:8px;">$76,140</p>
-                  <p class="mfd-card-sub mfd-text-tertiary">Checking &middot; Savings &middot; Brokerage</p>
-                </div>
-              </div>
-              <div class="mfd-list">
-                <p class="mfd-list-head">By Account</p>
-                <div class="mfd-list-row"><div style="display:flex; align-items:center; gap:8px;"><span class="mfd-row-name">Fidelity 401(k)</span><span class="mfd-pill mfd-pill--accent">Tax-Deferred</span></div><p class="mfd-row-value">$142,800</p></div>
-                <div class="mfd-list-row"><div style="display:flex; align-items:center; gap:8px;"><span class="mfd-row-name">Fidelity Roth IRA</span><span class="mfd-pill mfd-pill--positive">Tax-Free</span></div><p class="mfd-row-value">$58,400</p></div>
-                <div class="mfd-list-row"><div style="display:flex; align-items:center; gap:8px;"><span class="mfd-row-name">Vanguard Brokerage</span><span class="mfd-pill mfd-pill--warning">Taxable</span></div><p class="mfd-row-value">$47,200</p></div>
-                <div class="mfd-list-row"><div style="display:flex; align-items:center; gap:8px;"><span class="mfd-row-name">Vanguard Roth IRA</span><span class="mfd-pill mfd-pill--positive">Tax-Free</span></div><p class="mfd-row-value">$34,860</p></div>
-                <div class="mfd-list-row"><div style="display:flex; align-items:center; gap:8px;"><span class="mfd-row-name">Marcus HY Savings</span><span class="mfd-pill mfd-pill--warning">Taxable</span></div><p class="mfd-row-value">$22,800</p></div>
-              </div>
-            </div>
-
-            <!-- Import panel -->
-            <div class="mfd-panel" id="mfd-import">
-              <div class="mfd-dropzone-row">
-                <div class="mfd-dropzone">
-                  <svg class="mfd-dropzone-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 17 15 14"/></svg>
-                  <p class="mfd-dropzone-title">CSV Import</p>
-                  <p class="mfd-dropzone-sub">Bulk-upload historical balances</p>
-                  <button class="mfd-btn-ink" type="button">Choose file</button>
-                </div>
-                <div class="mfd-dropzone">
-                  <svg class="mfd-dropzone-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 17 15 14"/></svg>
-                  <p class="mfd-dropzone-title">OFX / QFX Import</p>
-                  <p class="mfd-dropzone-sub">Bank &amp; brokerage exports, with a diff preview</p>
-                  <button class="mfd-btn-ink" type="button">Choose file</button>
-                </div>
-              </div>
-              <div class="mfd-list">
-                <p class="mfd-list-head">Recent Imports</p>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">chase_checking_2026.ofx</p><p class="mfd-row-sub">Chase Checking &middot; 14 transactions</p></div><span class="mfd-pill mfd-pill--positive">Success</span></div>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">fidelity_401k_history.csv</p><p class="mfd-row-sub">Fidelity 401(k) &middot; 12 snapshots</p></div><span class="mfd-pill mfd-pill--positive">Success</span></div>
-                <div class="mfd-list-row"><div><p class="mfd-row-name">vanguard_brokerage.ofx</p><p class="mfd-row-sub">Vanguard Brokerage &middot; 2 unmatched holdings</p></div><span class="mfd-pill mfd-pill--warning">Partial</span></div>
-              </div>
-            </div>
+  <main id="top">
+    <!-- Hero -->
+    <section>
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <div class="mb-5 inline-flex items-center rounded-md border border-accent-tint-border bg-accent-tint-bg px-2.5 py-1 text-xs font-medium text-accent-text">
+            Hosted by invitation &middot; Open source to self-host
           </div>
-        </div>
-
-        <div class="mfd-disclaimer">All figures in this demo are simulated for demonstration purposes only.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Features ───────────────────────────────────────────── -->
-  <section class="section" id="features" aria-label="MyFi features" style="background: var(--c-bg-elevated);">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Capabilities</p>
-        <h2 class="section-title">What MyFi<br/><span class="accent-text">can do.</span></h2>
-        <p class="section-sub">Everything needed to see a whole financial picture in one place &mdash; and plan what comes next.</p>
-      </div>
-
-      <div class="feature-grid">
-        <div class="feature-card reveal" style="--delay: 0ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-          </div>
-          <h3 class="feature-card-title">Dashboard</h3>
-          <p class="feature-card-text">A high-level snapshot of net worth across every account, allocation by asset class and tax treatment, and a net-worth trend chart. Fully customizable &mdash; show, hide, and reorder every card.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 60ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-6 10 6"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M3 21h18"/></svg>
-          </div>
-          <h3 class="feature-card-title">Accounts &amp; Holdings</h3>
-          <p class="feature-card-text">Track checking, savings, retirement, brokerage, and credit accounts in one place, plus live prices, cost basis, and unrealized gain/loss on individual securities.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 120ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.1-2.8-2.8L7 14"/></svg>
-          </div>
-          <h3 class="feature-card-title">Retirement Forecast</h3>
-          <p class="feature-card-text">Monte Carlo projections from today to age 100, run as base, optimistic, and pessimistic scenarios that factor in contributions, returns, inflation, and Social Security.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 0ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/><path d="M3 4v4h4"/><path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/><path d="M21 20v-4h-4"/></svg>
-          </div>
-          <h3 class="feature-card-title">Account Syncing</h3>
-          <p class="feature-card-text">Connect brokerage, retirement, bank, and credit accounts through Plaid &mdash; balances, holdings, and transactions refresh daily, with a sync-now button when you need it sooner. Included on hosted; bring your own Plaid keys when self-hosting.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 60ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2V16a2 2 0 0 0 2 2h8"/></svg>
-          </div>
-          <h3 class="feature-card-title">Scenario Planning</h3>
-          <p class="feature-card-text">Model named what-if plans &mdash; retire earlier, save more, change the return assumption &mdash; and see each one compared side-by-side against the current baseline.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 120ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <h3 class="feature-card-title">Goals &amp; Contributions</h3>
-          <p class="feature-card-text">Set milestones like net-worth or down-payment targets and track progress automatically, while modeling recurring savings and employer match into the forecast.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 0ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="feature-card-title">Household Planning</h3>
-          <p class="feature-card-text">Plan as a couple: add a partner with their own income, retirement age, and Social Security, mark accounts as yours, theirs, or joint, and get one combined forecast.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 60ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </div>
-          <h3 class="feature-card-title">CSV &amp; OFX Import</h3>
-          <p class="feature-card-text">Bulk-upload historical balances from a spreadsheet, or parse bank and brokerage OFX/QFX exports with institution detection and a diff preview before writing changes.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay: 120ms">
-          <div class="feature-card-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 class="feature-card-title">AI Assistance</h3>
-          <p class="feature-card-text">A language model suggests categories for imported transactions &mdash; a local Ollama model when self-hosting, so nothing leaves your server. Hosted adds AI chat for plain-language questions about your finances.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Hosted vs. Self-hosted ─────────────────────────────── -->
-  <section class="section" id="compare" aria-label="Hosted and self-hosted MyFi">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Two Ways to Run MyFi</p>
-        <h2 class="section-title">Same app.<br/><span class="accent-text">You pick where it lives.</span></h2>
-        <p class="section-sub">Both versions share the dashboard, forecasting, budgeting, and tax planning. The difference is who runs the server.</p>
-      </div>
-
-      <div class="plan-grid">
-        <article class="plan-card plan-card--featured reveal">
-          <div class="plan-head">
-            <p class="plan-kicker">Hosted</p>
-            <span class="plan-badge plan-badge--accent">Free during early access</span>
-          </div>
-          <h3 class="plan-name">MyFi Hosted</h3>
-          <p class="plan-desc">Sign in from any device and start planning. Nothing to install or keep running.</p>
-          <ul class="plan-list" role="list">
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Bank sync included.</strong> Connect banks and brokerages through Plaid &mdash; no developer account or API keys.</span></li>
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Zero maintenance.</strong> No Docker, HTTPS, upgrades, or backups to manage. I run the servers.</span></li>
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Real accounts &amp; email.</strong> Reset a password by email, and link a partner&rsquo;s own login into one shared plan.</span></li>
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>AI chat.</strong> Ask questions about your finances in plain language, with smarter transaction categorization.</span></li>
-          </ul>
-          <div class="plan-foot">
-            <a href="https://myfi.drewklauser.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              Join the Waitlist
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h1 class="mb-6 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+            Know exactly where you stand, <span class="text-accent-text">and where you're headed.</span>
+          </h1>
+          <p class="mb-8 max-w-xl text-lg text-text-secondary">
+            MyFi brings every account into one place, tracks your investments, and projects your wealth
+            through retirement, so you can decide with confidence.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://myfi.drewklauser.com" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-primary">
+              Request Access <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg>
             </a>
-            <p class="plan-note">Invite-only while I onboard a small group. Join the waitlist or request an invite at <a href="https://myfi.drewklauser.com" target="_blank" rel="noopener noreferrer">myfi.drewklauser.com</a>.</p>
-          </div>
-        </article>
-
-        <article class="plan-card reveal" style="--delay: 80ms">
-          <div class="plan-head">
-            <p class="plan-kicker">Self-hosted</p>
-            <span class="plan-badge">Open source &middot; MIT</span>
-          </div>
-          <h3 class="plan-name">MyFi-OS</h3>
-          <p class="plan-desc">Run MyFi on your own hardware with Docker. Your finances never leave your machine.</p>
-          <ul class="plan-list" role="list">
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Your data, your server.</strong> Everything lives in your own PostgreSQL database. No telemetry, no trackers.</span></li>
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Local AI by default.</strong> Category suggestions come from a local Ollama model; Anthropic is optional.</span></li>
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Bring your own Plaid.</strong> Bank sync is optional. Manual entry and CSV/OFX import work without it.</span></li>
-              <li><svg class="plan-check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Free and MIT-licensed.</strong> Fork it, change it, and send improvements back.</span></li>
-          </ul>
-          <pre class="plan-code" aria-label="Quick start commands"><code><span class="plan-code-prompt">$</span> git clone https://github.com/cybirdsecurity/myfi-os.git
-<span class="plan-code-prompt">$</span> cd myfi-os &amp;&amp; cp .env.example .env
-<span class="plan-code-prompt">$</span> docker compose up -d --build</code></pre>
-          <div class="plan-foot">
-            <a href="https://github.com/CyBirdSecurity/MyFi-OS" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-              View on GitHub
+            <a href="https://github.com/CyBirdSecurity/MyFi-OS" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-secondary">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"></path></svg> Self-host on GitHub
             </a>
-            <p class="plan-note">Needs Docker and roughly 4 CPU cores / 8 GB RAM for the local model. Setup steps are in the README.</p>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Get started CTA ────────────────────────────────────── -->
-  <section class="contact section" id="get-started" aria-label="Get started with MyFi">
-    <div class="container">
-      <div class="contact-inner reveal">
-        <p class="section-eyebrow" style="text-align:center">Get Started</p>
-        <h2 class="section-title" style="text-align:center">
-          Ready to see your<br/><span class="accent-text">whole picture?</span>
-        </h2>
-        <p class="contact-sub">
-          Join the waitlist for a hosted invite, or clone the repo and have MyFi running
-          on your own machine in a few minutes.
-        </p>
-
-        <div class="contact-links">
-          <a href="https://myfi.drewklauser.com" class="contact-card" target="_blank" rel="noopener noreferrer" aria-label="Join the MyFi hosted waitlist">
-            <div class="contact-card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            </div>
-            <div class="contact-card-content">
-              <span class="contact-card-label">Hosted &middot; Join the waitlist</span>
-              <span class="contact-card-value">myfi.drewklauser.com</span>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="contact-card-arrow" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-
-          <a href="https://github.com/CyBirdSecurity/MyFi-OS" class="contact-card" target="_blank" rel="noopener noreferrer" aria-label="MyFi-OS on GitHub">
-            <div class="contact-card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            </div>
-            <div class="contact-card-content">
-              <span class="contact-card-label">Open source</span>
-              <span class="contact-card-value">CyBirdSecurity/MyFi-OS</span>
-            </div>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="contact-card-arrow" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <p class="mt-4 text-sm text-text-tertiary">
+            Or <a href="#demo" class="font-medium text-accent-text hover:underline">click around the demo</a> on sample data first.
+          </p>
+        </div>
+        <div class="overflow-hidden rounded-lg border border-border-default bg-surface">
+          <img src="dashboard-light.webp" class="mf-when-light block h-auto w-full" width="1440" height="900"
+               alt="MyFi dashboard showing net worth and whether you are on track to retire" />
+          <img src="dashboard-dark.webp" class="mf-when-dark block h-auto w-full" width="1440" height="900"
+               alt="MyFi dashboard showing net worth and whether you are on track to retire" />
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Footer ─────────────────────────────────────────────── -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="/" class="footer-logo" aria-label="Back to top">
-        <span class="footer-logo-text">Drew<span class="nav-logo-dot">.</span>Klauser</span>
-      </a>
-      <p class="footer-copy">
-        &copy; <span id="footerYear"></span> Drew Klauser. Built with
-        <span aria-label="love">&#9825;</span> and Claude Code.
-      </p>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="https://myfi.drewklauser.com" class="footer-link" target="_blank" rel="noopener noreferrer">Hosted MyFi</a>
-        <a href="https://github.com/CyBirdSecurity/MyFi-OS" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/#projects" class="footer-link">Projects</a>
-        <a href="/library" class="footer-link">Library</a>
-        <a href="/#contact" class="footer-link">Contact</a>
-      </nav>
+    <!-- Stats bar -->
+    <section class="border-y border-border-default bg-subtle/50">
+      <div class="mx-auto max-w-3xl px-6 py-10">
+        <div class="grid grid-cols-3 gap-6 text-center">
+          <div><p class="text-3xl font-bold tracking-tight text-accent-text">10+</p><p class="mt-1 text-xs text-text-muted">Account types supported</p></div>
+          <div><p class="text-3xl font-bold tracking-tight text-accent-text">&infin;</p><p class="mt-1 text-xs text-text-muted">Unlimited forecasting scenarios</p></div>
+          <div><p class="text-3xl font-bold tracking-tight text-accent-text">100</p><p class="mt-1 text-xs text-text-muted">Years projected</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo: the app's own LandingDemo, mounted by demo/myfi-demo.js -->
+    <section id="demo" class="mf-anchor py-24 md:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="mb-2 text-2xl font-bold text-text-primary">See it in action</h2>
+        <p class="mb-8 text-sm text-text-secondary">Click around a sample account. Every number is from MyFi&rsquo;s demo data.</p>
+        <div id="myfi-demo" class="mf-demo">
+          <noscript>
+            <p class="p-6 text-sm text-text-secondary">The interactive demo needs JavaScript. The screenshot above shows the dashboard.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="mf-anchor relative overflow-hidden py-24 md:py-32">
+      <div class="relative mx-auto max-w-5xl px-6">
+        <h2 class="mb-3 text-center text-2xl font-bold text-text-primary">Everything your financial life needs</h2>
+        <p class="mb-12 text-center text-sm text-text-secondary">One dashboard. No spreadsheets. No guessing.</p>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="group rounded-lg border border-border-default bg-surface p-5 transition-colors duration-150 hover:border-accent-tint-border hover:bg-accent-tint-bg/50">
+            <div class="mb-3 inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M236,208a12,12,0,0,1-12,12H32a12,12,0,0,1-12-12V48a12,12,0,0,1,24,0v85.55L88.1,95a12,12,0,0,1,15.1-.57l56.22,42.16L216.1,87A12,12,0,1,1,231.9,105l-64,56a12,12,0,0,1-15.1.57L96.58,119.44,44,165.45V196H224A12,12,0,0,1,236,208Z"></path></svg></div>
+            <h3 class="mb-2 text-sm font-semibold uppercase tracking-wider text-text-secondary">True Net Worth</h3>
+            <p class="text-sm leading-relaxed text-text-primary">Every account in one place &mdash; checking, savings, brokerage, retirement, crypto, real estate, and more. Your real number, always up to date.</p>
+          </div>
+          <div class="group rounded-lg border border-border-default bg-surface p-5 transition-colors duration-150 hover:border-accent-tint-border hover:bg-accent-tint-bg/50">
+            <div class="mb-3 inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M244,56v64a12,12,0,0,1-24,0V85l-75.51,75.52a12,12,0,0,1-17,0L96,129,32.49,192.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0L136,135l67-67H168a12,12,0,0,1,0-24h64A12,12,0,0,1,244,56Z"></path></svg></div>
+            <h3 class="mb-2 text-sm font-semibold uppercase tracking-wider text-text-secondary">Live Investment Tracking</h3>
+            <p class="text-sm leading-relaxed text-text-primary">Track holdings across all accounts with live prices. See your cost basis, unrealized gains, and full allocation at a glance.</p>
+          </div>
+          <div class="group rounded-lg border border-border-default bg-surface p-5 transition-colors duration-150 hover:border-accent-tint-border hover:bg-accent-tint-bg/50">
+            <div class="mb-3 inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"></path></svg></div>
+            <h3 class="mb-2 text-sm font-semibold uppercase tracking-wider text-text-secondary">Retirement Forecasting</h3>
+            <p class="text-sm leading-relaxed text-text-primary">Project your financial future to age 100 with base, optimistic, and pessimistic scenarios. Model contributions, employer match, Social Security, and inflation.</p>
+          </div>
+          <div class="group rounded-lg border border-border-default bg-surface p-5 transition-colors duration-150 hover:border-accent-tint-border hover:bg-accent-tint-bg/50">
+            <div class="mb-3 inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.26,90.4a108,108,0,0,1-177.63,114A108,108,0,0,1,195.41,43.63l20.1-20.11a12,12,0,0,1,17,17l-96,96a12,12,0,1,1-17-17l24-24a36,36,0,1,0,19.76,39.65,12,12,0,0,1,23.53,4.74,60,60,0,1,1-25.73-62L178.3,60.74a84,84,0,1,0,28.46,38,12,12,0,1,1,22.5-8.35Z"></path></svg></div>
+            <h3 class="mb-2 text-sm font-semibold uppercase tracking-wider text-text-secondary">Financial Goals</h3>
+            <p class="text-sm leading-relaxed text-text-primary">Set milestones &mdash; a down payment, an emergency fund, early retirement &mdash; and watch your net worth close the gap over time.</p>
+          </div>
+          <div class="group rounded-lg border border-border-default bg-surface p-5 transition-colors duration-150 hover:border-accent-tint-border hover:bg-accent-tint-bg/50">
+            <div class="mb-3 inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"></path></svg></div>
+            <h3 class="mb-2 text-sm font-semibold uppercase tracking-wider text-text-secondary">Household Planning</h3>
+            <p class="text-sm leading-relaxed text-text-primary">Link with a partner to see your combined picture and run a unified forecast that accounts for both of you.</p>
+          </div>
+          <div class="group rounded-lg border border-border-default bg-surface p-5 transition-colors duration-150 hover:border-accent-tint-border hover:bg-accent-tint-bg/50">
+            <div class="mb-3 inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M68,100A12,12,0,0,1,80,88h96a12,12,0,0,1,0,24H80A12,12,0,0,1,68,100Zm12,52h96a12,12,0,0,0,0-24H80a12,12,0,0,0,0,24ZM236,56V208a12,12,0,0,1-17.37,10.73L192,205.42l-26.63,13.31a12,12,0,0,1-10.74,0L128,205.42l-26.63,13.31a12,12,0,0,1-10.74,0L64,205.42,37.37,218.73A12,12,0,0,1,20,208V56A20,20,0,0,1,40,36H216A20,20,0,0,1,236,56Zm-24,4H44V188.58l14.63-7.31a12,12,0,0,1,10.74,0L96,194.58l26.63-13.31a12,12,0,0,1,10.74,0L160,194.58l26.63-13.31a12,12,0,0,1,10.74,0L212,188.58Z"></path></svg></div>
+            <h3 class="mb-2 text-sm font-semibold uppercase tracking-wider text-text-secondary">Tax Optimization</h3>
+            <p class="text-sm leading-relaxed text-text-primary">Understand exactly how your wealth is split across taxable, tax-deferred, and tax-free accounts so you can optimize every dollar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hosted vs. self-hosted -->
+    <section id="compare" class="mf-anchor border-t border-border-default py-24 md:py-32">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="mb-3 text-center text-2xl font-bold text-text-primary">Same app. You pick where it lives.</h2>
+        <p class="mx-auto mb-12 max-w-xl text-center text-sm text-text-secondary">
+          Both share the dashboard, forecasting, budgeting and tax planning. The difference is who runs the server.
+        </p>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <article class="mf-plan mf-plan--featured">
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <div class="inline-flex rounded-lg bg-accent-tint-bg p-2 text-accent-text ring-1 ring-accent-tint-border"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M160,36A92.09,92.09,0,0,0,79,84.36,68,68,0,1,0,72,220h88a92,92,0,0,0,0-184Zm0,160H72a44,44,0,0,1-1.82-88A91.86,91.86,0,0,0,68,128a12,12,0,0,0,24,0,68,68,0,1,1,68,68Zm40.49-92.49a12,12,0,0,1,0,17l-48,48a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L144,143l39.51-39.52A12,12,0,0,1,200.49,103.51Z"></path></svg></div>
+              <span class="inline-flex items-center whitespace-nowrap rounded-md bg-accent-tint-bg px-1.5 py-0.5 text-xs font-medium text-accent-text">Free during early access</span>
+            </div>
+            <h3 class="text-heading text-text-primary">MyFi Hosted</h3>
+            <p class="mb-5 mt-1 text-sm text-text-secondary">Sign in from any device and start planning. Nothing to install or keep running.</p>
+            <ul class="mf-list" role="list">
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Bank sync included.</strong> Connect banks and brokerages through Plaid, with no developer account or API keys.</span></li>
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Zero maintenance.</strong> No Docker, HTTPS, upgrades or backups to manage.</span></li>
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Plan as a household.</strong> Link a partner&rsquo;s own login into one shared forecast.</span></li>
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>AI chat.</strong> Ask questions about your finances in plain language.</span></li>
+            </ul>
+            <div class="mf-plan-foot">
+              <a href="https://myfi.drewklauser.com" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-primary">Request Access <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></a>
+              <p class="mt-3 text-xs text-text-tertiary">New accounts are opened by invitation. Request access at myfi.drewklauser.com and you&rsquo;ll get an invite email once you&rsquo;re approved.</p>
+            </div>
+          </article>
+
+          <article class="mf-plan">
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <div class="inline-flex rounded-lg bg-subtle p-2 text-text-secondary mf-ring"><svg width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56V200a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V56A20,20,0,0,0,208,36Zm-4,24v56H52V60ZM52,196V140H204v56ZM160,88a16,16,0,1,1,16,16A16,16,0,0,1,160,88Zm32,80a16,16,0,1,1-16-16A16,16,0,0,1,192,168Z"></path></svg></div>
+              <span class="inline-flex items-center whitespace-nowrap rounded-md bg-subtle px-1.5 py-0.5 text-xs font-medium text-text-secondary">Open source &middot; MIT</span>
+            </div>
+            <h3 class="text-heading text-text-primary">MyFi-OS</h3>
+            <p class="mb-5 mt-1 text-sm text-text-secondary">Run MyFi on your own hardware with Docker. Your finances never leave your machine.</p>
+            <ul class="mf-list" role="list">
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Your data, your server.</strong> Everything lives in your own PostgreSQL database. No telemetry.</span></li>
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Local AI by default.</strong> Category suggestions come from a local Ollama model; Anthropic is optional.</span></li>
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Bring your own Plaid.</strong> Bank sync is optional. Manual entry and CSV/OFX import work without it.</span></li>
+              <li><svg width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path></svg><span><strong>Free and MIT-licensed.</strong> Fork it, change it and send improvements back.</span></li>
+            </ul>
+            <pre class="mf-code" aria-label="Quick start commands"><code><span>$</span> git clone https://github.com/cybirdsecurity/myfi-os.git
+<span>$</span> cd myfi-os &amp;&amp; cp .env.example .env
+<span>$</span> docker compose up -d --build</code></pre>
+            <div class="mf-plan-foot">
+              <a href="https://github.com/CyBirdSecurity/MyFi-OS" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-secondary"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"></path></svg> View on GitHub</a>
+              <p class="mt-3 text-xs text-text-tertiary">Needs Docker and about 4 CPU cores and 8 GB RAM for the local model. Setup steps are in the README.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access -->
+    <section class="relative overflow-hidden border-t border-border-default py-24 md:py-32">
+      <div class="relative mx-auto max-w-xl px-6 text-center">
+        <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-accent-tint-border bg-accent-tint-bg px-4 py-1.5 text-xs font-medium uppercase tracking-wide text-accent-text">
+          Members Only
+        </div>
+        <h2 class="mb-3 text-2xl font-bold text-text-primary">Access is earned, not given</h2>
+        <p class="mb-8 text-sm text-text-secondary">
+          Hosted MyFi is a private platform. New accounts are opened by invitation only. Request access, and if
+          you&rsquo;re approved you&rsquo;ll receive an invite email with everything you need to get started.
+          Prefer to run it yourself? MyFi-OS is free on GitHub.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="https://myfi.drewklauser.com" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-primary">Request Access <svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></a>
+          <a href="https://github.com/CyBirdSecurity/MyFi-OS" target="_blank" rel="noopener noreferrer" class="mf-btn mf-btn-secondary"><svg width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"></path></svg> Self-host on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-border-default py-8">
+    <div class="mf-footer mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 text-xs text-text-muted">
+      <div class="flex items-center gap-2">
+        <svg viewBox="0 0 32 32" class="mf-logo h-5 w-5 opacity-50" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><g class="mf-logo-bars"><rect x="7" y="17" width="4.5" height="8" rx="1"/><rect x="13.75" y="12" width="4.5" height="13" rx="1"/><rect x="20.5" y="7" width="4.5" height="18" rx="1"/></g></svg>
+        <span>&copy; <span id="mf-year">2026</span> MyFi &middot; built by <a href="/" class="transition-colors duration-150 hover:text-text-secondary">Drew Klauser</a></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://myfi.drewklauser.com/login" target="_blank" rel="noopener noreferrer" class="transition-colors duration-150 hover:text-text-secondary">Log In</a>
+        <a href="https://myfi.drewklauser.com/terms" target="_blank" rel="noopener noreferrer" class="transition-colors duration-150 hover:text-text-secondary">Terms</a>
+        <a href="https://myfi.drewklauser.com/privacy" target="_blank" rel="noopener noreferrer" class="transition-colors duration-150 hover:text-text-secondary">Privacy</a>
+        <a href="https://github.com/CyBirdSecurity/MyFi-OS" target="_blank" rel="noopener noreferrer" class="transition-colors duration-150 hover:text-text-secondary">GitHub</a>
+        <a href="/" class="transition-colors duration-150 hover:text-text-secondary">drewklauser.com</a>
+      </div>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/myfi.js"></script>
+  <script>document.getElementById('mf-year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
