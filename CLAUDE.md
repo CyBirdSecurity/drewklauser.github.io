@@ -9,6 +9,7 @@ This is a static GitHub Pages site served from the repo root (`drewklauser.com`)
 - `index.html`, `me/`, `assets/` — the main personal site.
 - `library/` — the Library: plain HTML/CSS/JS, no build step. Edit files here directly.
 - `recipes/` — the Recipes cookbook: plain HTML/CSS/JS, no build step. Edit files here directly.
+- `myfi/` — the MyFi product page (see "The MyFi page" below).
 - `scripts/` — optional local helpers (cover-art auto-fetch); never required to deploy.
 
 There is **no build step and no CI**. Whatever is committed is what goes live —
@@ -137,6 +138,19 @@ NLP). Tagging a step with the ingredient indices it actually uses renders those 
 amounts as chips on the step, so mid-recipe you're never stuck guessing an amount or
 scrolling back to the ingredient list. Skip it for steps that don't introduce a new
 ingredient (rolling, resting, plating).
+
+## The MyFi page
+
+`myfi/index.html` mirrors the MyFi app's own landing page and embeds the app's real
+interactive demo.
+
+- `myfi/demo/` is **built output copied from the MyFi repo**, not hand-edited: in MyFi,
+  `cd web && npm run build:embed`, then copy `web/dist-embed/*` over `myfi/demo/`.
+  Redo this whenever the app's landing demo or branding changes.
+- `myfi/demo/myfi-demo.css` also supplies the app's colour tokens, Geist font and the
+  Tailwind classes the page uses. A class the app never uses won't be in it, so put
+  page-only styles in `myfi/myfi.css` (using the tokens, e.g. `rgb(var(--text-primary))`).
+- `myfi/dashboard-{light,dark}.webp` are copies of the app's `web/public/screenshots/`.
 
 ## Conventions
 

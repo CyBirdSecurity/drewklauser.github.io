@@ -1,0 +1,77 @@
+/* Page-only styles for /myfi. Colours, fonts and Tailwind utilities come from
+   demo/myfi-demo.css (built from the MyFi app), so everything here uses the
+   app's tokens: rgb(var(--token)) for channel values, var(--token) for tints. */
+
+html { scroll-behavior: smooth; }
+.mf-anchor { scroll-margin-top: 4.5rem; }
+
+/* Theme-dependent content (html.dark is set before paint, then by the toggle) */
+.mf-when-dark { display: none !important; }
+.dark .mf-when-light { display: none !important; }
+.dark .mf-when-dark { display: block !important; }
+span.mf-when-dark, span.mf-when-light { line-height: 0; }
+.dark span.mf-when-dark { display: inline-flex !important; }
+
+/* Logo mark: ink square, bars cut out in the canvas colour (same as LogoMark) */
+.mf-logo { color: rgb(var(--text-primary)); flex-shrink: 0; }
+.mf-logo-bars { fill: rgb(var(--bg-canvas)); }
+
+/* Buttons: same recipe as the app's <Button> (ink-stamp primary) */
+.mf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 2.5rem; padding: 0 1rem; border-radius: 0.5rem;
+  font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; white-space: nowrap;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+  text-decoration: none;
+}
+.mf-btn:active { transform: scale(0.98); }
+.mf-btn-sm { height: 2rem; padding: 0 0.75rem; }
+.mf-btn-primary { background: rgb(var(--text-primary)); color: rgb(var(--bg-canvas)); }
+.mf-btn-primary:hover { background: rgb(var(--ink-hover)); }
+.mf-btn-secondary {
+  background: rgb(var(--bg-surface)); color: rgb(var(--text-primary));
+  border: 1px solid rgb(var(--border-strong));
+}
+.mf-btn-secondary:hover { background: rgb(var(--bg-subtle)); }
+
+.mf-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 0.5rem;
+  color: rgb(var(--text-secondary));
+  transition: background-color 150ms, color 150ms;
+}
+.mf-icon-btn:hover { background: rgb(var(--bg-subtle)); color: rgb(var(--text-primary)); }
+
+/* Reserve the demo's height so the page doesn't jump when it mounts */
+.mf-demo { min-height: 602px; }
+
+/* Hosted vs. self-hosted cards: the app's Card */
+.mf-plan {
+  display: flex; flex-direction: column;
+  background: rgb(var(--bg-surface));
+  border: 1px solid rgb(var(--border-default));
+  border-radius: 0.75rem; box-shadow: var(--shadow-panel);
+  padding: 1.5rem;
+}
+.mf-plan--featured { border-color: var(--accent-tint-border); }
+
+.mf-list { display: grid; gap: 0.75rem; font-size: 0.875rem; line-height: 1.5; color: rgb(var(--text-secondary)); }
+.mf-list li { display: flex; gap: 0.625rem; align-items: flex-start; }
+.mf-list li > svg { flex-shrink: 0; margin-top: 0.2rem; color: rgb(var(--positive)); }
+.mf-list strong { color: rgb(var(--text-primary)); font-weight: 600; }
+
+.mf-code {
+  margin-top: 1.25rem; padding: 0.875rem 1rem; overflow-x: auto;
+  background: rgb(var(--bg-subtle)); border: 1px solid rgb(var(--border-default));
+  border-radius: 0.5rem; color: rgb(var(--text-primary));
+  font: 0.75rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.mf-code span { color: rgb(var(--text-muted)); user-select: none; }
+
+@media (max-width: 520px) {
+  .mf-hide-xs, .mf-byline { display: none; }
+  .mf-footer { flex-direction: column; align-items: flex-start; }
+}
+
+.mf-plan-foot { margin-top: auto; padding-top: 1.5rem; }
+.mf-ring { box-shadow: 0 0 0 1px rgb(var(--border-default)); }
