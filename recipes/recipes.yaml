@@ -811,6 +811,7 @@ recipes:
       - "1/4 cup apple cider vinegar"
       - "1/2 stick (4 tbsp) butter, sliced"
     steps:
+      - text: "Trim off any excessive fat from the pork butt, then score the fat cap in a crosshatch pattern (cutting both ways) down to just above the meat."
       - text: "Slather the pork butt in mustard on all sides — it's a binder, not a flavor you'll taste in the end."
       - text: "Coat generously in your seasoning/dry rub. For a slightly sweeter pulled pork, add some brown sugar to the outside and rub it in."
       - text: "Tie the roast with butcher's twine so smaller pieces don't fall off or cook faster than the rest."
