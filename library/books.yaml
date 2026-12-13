@@ -1299,6 +1299,15 @@ books:
     year_read: 2026
     categories: [Self-Help]
     medium: paperback
-    in_progress: true
+    in_progress: false
     ranking: null
     notes: "The Ultimate Guide for Dads-to-Be. 4th edition (2015)."
+
+  - title: "The New Father"
+    author: "Armin A. Brott"
+    year_read: 2026
+    categories: [Self-Help]
+    medium: paperback
+    in_progress: true
+    ranking: null
+    notes: "3rd edition."
