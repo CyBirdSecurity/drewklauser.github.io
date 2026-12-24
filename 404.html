@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found | Drew Klauser</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23163C25'/><text y='22' x='6' font-size='16' font-family='Georgia, serif' fill='white'>DK</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --c-bg:#F7F3EC; --c-text:#211D18; --c-text-2:#6B6459; --c-accent:#163C25; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem; background: var(--c-bg); color: var(--c-text);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif; text-align: center;
+    }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--c-text-2); margin-bottom: 14px; }
+    h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(32px, 6vw, 48px); line-height: 1.15; margin-bottom: 16px; }
+    h1 em { color: var(--c-accent); }
+    p { color: var(--c-text-2); font-size: 17px; line-height: 1.7; max-width: 42ch; margin: 0 auto 28px; }
+    .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    a.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; }
+    .primary { background: var(--c-accent); color: #fff; }
+    .secondary { color: var(--c-text); border: 1px solid rgba(33,29,24,.15); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">404</p>
+    <h1>This page <em>doesn't exist.</em></h1>
+    <p>The link may be old or mistyped. Everything else is one click away.</p>
+    <div class="links">
+      <a class="btn primary" href="/">Go to drewklauser.com</a>
+      <a class="btn secondary" href="/#contact">Get in touch</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -12,7 +12,9 @@ committed under any of the directories below is what goes live.
 - `myfi/` — a personal finance / retirement dashboard page.
 - `library/` — the Library: plain HTML/CSS/JS, no build step. Edit and push directly.
 - `scripts/` — optional local helpers (cover-art auto-fetch); never required to deploy.
-- `404.md` — custom 404 page.
+- `404.html` — custom 404 page (GitHub Pages serves it for missing paths).
+- `robots.txt`, `sitemap.xml` — search engine hints; add new top-level pages to the sitemap.
+- `assets/img/og-card.png` — 1200×630 link-preview image used by og:image and twitter:image.
 
 ## The Library
 

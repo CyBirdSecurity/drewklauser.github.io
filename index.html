@@ -8,7 +8,16 @@
   <meta property="og:title" content="Drew Klauser, CISSP | Security Engineering & Leadership" />
   <meta property="og:description" content="Drew Klauser, CISSP, CISA. Engineering Manager, Security & Compliance at ezCater. I build security programs, teams and tools that scale with high-growth companies." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://drewklauser.com" />
+  <meta property="og:url" content="https://drewklauser.com/" />
+  <meta property="og:image" content="https://drewklauser.com/assets/img/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Drew Klauser, Engineering Manager, Security &amp; Compliance. CISSP, CISA." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Drew Klauser, CISSP | Security Engineering &amp; Leadership" />
+  <meta name="twitter:description" content="Engineering Manager, Security &amp; Compliance at ezCater. I build security programs, teams and tools that scale with high-growth companies." />
+  <meta name="twitter:image" content="https://drewklauser.com/assets/img/og-card.png" />
+  <link rel="canonical" href="https://drewklauser.com/" />
   <title>Drew Klauser, CISSP | Security Engineering & Leadership</title>
 
   <!-- Favicon -->
@@ -20,6 +29,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Content shows by default; the scroll fade-in only applies when scripts run -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Drew Klauser",
+    "url": "https://drewklauser.com/",
+    "image": "https://drewklauser.com/me/assets/img/profile.jpg",
+    "jobTitle": "Engineering Manager, Security & Compliance",
+    "worksFor": { "@type": "Organization", "name": "ezCater", "url": "https://www.ezcater.com" },
+    "homeLocation": { "@type": "Place", "name": "St. Louis, Missouri" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Maryville University" },
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "CISSP", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "ISC2" } },
+      { "@type": "EducationalOccupationalCredential", "name": "CISA", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "ISACA" } }
+    ],
+    "knowsAbout": ["Security program leadership", "GRC", "SOC 2", "PCI DSS", "Product security", "Incident response", "AI security automation"],
+    "sameAs": ["https://www.linkedin.com/in/drewklauser/", "https://github.com/CyBirdSecurity"]
+  }
+  </script>
 </head>
 <body>
 
@@ -32,10 +64,10 @@
 
       <ul class="nav-links" id="navLinks" role="list">
         <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#built" class="nav-link">Impact</a></li>
         <li><a href="#speaking" class="nav-link">Speaking</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#projects" class="nav-link">Open source</a></li>
         <li><a href="/library" class="nav-link">Library</a></li>
-        <li><a href="/recipes" class="nav-link">Recipes</a></li>
         <li><a href="#contact" class="btn btn-nav">Contact</a></li>
       </ul>
 
@@ -63,8 +95,8 @@
         </p>
 
         <div class="hero-ctas">
-          <a href="#projects" class="btn btn-primary">
-            View Projects
+          <a href="#built" class="btn btn-primary">
+            See what I've built
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a href="#contact" class="link-arrow">Get in Touch</a>
@@ -82,8 +114,8 @@
           </div>
           <div class="stat-divider" aria-hidden="true"></div>
           <div class="stat">
-            <span class="stat-value">3</span>
-            <span class="stat-label">Tools open-sourced</span>
+            <span class="stat-value">Team of 5</span>
+            <span class="stat-label">Security team</span>
           </div>
         </div>
       </div>
@@ -91,7 +123,7 @@
       <div class="hero-visual reveal">
         <div class="profile-card">
           <div class="profile-card-photo-wrap">
-            <img class="profile-card-photo" src="/me/assets/img/profile.jpg" alt="Drew Klauser" />
+            <img class="profile-card-photo" src="me/assets/img/profile.jpg" alt="Drew Klauser" />
           </div>
           <p class="profile-card-name">Drew Klauser</p>
           <p class="profile-card-role">Engineering Manager<br/>Security &amp; Compliance<br/>CISSP &middot; CISA</p>
@@ -134,7 +166,7 @@
             <span class="about-row-tag">Leadership</span>
             <div>
               <h3 class="about-row-title">Engineering management</h3>
-              <p class="about-row-text">Own roadmap, hiring, and mentorship for a security engineering team, translating business risk into a roadmap the rest of engineering will actually plan around.</p>
+              <p class="about-row-text">I lead a five-person security team: hiring, roadmaps, performance and growth. I measure the team by what ships, and turn business risk into a roadmap the rest of engineering will actually plan around.</p>
               <div class="chips" role="list">
                 <span class="chip" role="listitem">Team building</span>
                 <span class="chip" role="listitem">Hiring &amp; mentorship</span>
@@ -160,19 +192,41 @@
         </div>
       </div>
 
-      <div class="current-role reveal">
-        <div class="role-label">Current Role</div>
-        <div class="role-content">
-          <div class="role-info">
-            <span class="role-title">Engineering Manager, Security &amp; Compliance</span>
-            <span class="role-sep" aria-hidden="true">&middot;</span>
-            <span class="role-company">ezCater</span>
-          </div>
-          <div class="role-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            Remote &middot; Full-time
-          </div>
+      <div class="experience reveal">
+        <div class="experience-header">
+          <p class="section-eyebrow">Experience</p>
+          <h3 class="experience-title">Where I've built the work.</h3>
         </div>
+        <ol class="about-rows experience-list">
+          <li class="about-row">
+            <span class="about-row-tag">2022 &ndash; Now</span>
+            <div>
+              <h4 class="about-row-title">ezCater</h4>
+              <p class="about-row-text"><strong>Engineering Manager, Security &amp; Compliance</strong> (2025 &ndash; present). Before that, <strong>Security, Privacy, &amp; Compliance</strong> (2022 &ndash; 2025), where I built the company's first SOC 2, PCI DSS, vendor risk and enterprise risk programs.</p>
+            </div>
+          </li>
+          <li class="about-row">
+            <span class="about-row-tag">2019 &ndash; 2022</span>
+            <div>
+              <h4 class="about-row-title">Express Scripts (Cigna)</h4>
+              <p class="about-row-text">Rose from <strong>Information Risk Management Intern</strong> to <strong>Information Protection Lead Analyst</strong>. Control assurance across NIST, SOC 2, SOX and PCI DSS in a heavily regulated healthcare enterprise, and continuous control monitoring built in Python.</p>
+            </div>
+          </li>
+          <li class="about-row">
+            <span class="about-row-tag">Teaching</span>
+            <div>
+              <h4 class="about-row-title">Graduate &amp; university instructor</h4>
+              <p class="about-row-text">Instructor in Maryville University's Master's in Cybersecurity (2024 &ndash; present) and adjunct professor at Millikin University (2025 &ndash; present).</p>
+            </div>
+          </li>
+          <li class="about-row">
+            <span class="about-row-tag">Education</span>
+            <div>
+              <h4 class="about-row-title">Maryville University</h4>
+              <p class="about-row-text">MBA with a cybersecurity focus. BS in Cybersecurity, summa cum laude.</p>
+            </div>
+          </li>
+        </ol>
       </div>
 
       <div class="current-role certifications reveal">
@@ -186,6 +240,39 @@
             <span class="role-company">(ISACA)</span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── What I've built ─────────────────────────────────────── -->
+  <section class="built section" id="built" aria-label="What I've built">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Impact</p>
+        <h2 class="section-title">What I've<br/><span class="accent-text">built.</span></h2>
+      </div>
+
+      <div class="talks-grid built-grid">
+        <article class="talk-card reveal" style="--delay: 0ms">
+          <div class="talk-meta"><span class="talk-event">Compliance</span></div>
+          <h3 class="talk-title">Compliance from zero</h3>
+          <p class="talk-abstract">Built ezCater's first SOC 2 and PCI DSS audit programs, and the audit program still in use today.</p>
+        </article>
+        <article class="talk-card reveal" style="--delay: 80ms">
+          <div class="talk-meta"><span class="talk-event">Customer trust</span></div>
+          <h3 class="talk-title">Security that sells</h3>
+          <p class="talk-abstract">Own the customer trust program, security questionnaires and security reviews that move enterprise deals.</p>
+        </article>
+        <article class="talk-card reveal" style="--delay: 160ms">
+          <div class="talk-meta"><span class="talk-event">Risk</span></div>
+          <h3 class="talk-title">Risk the business can act on</h3>
+          <p class="talk-abstract">Launched third-party risk management and rebuilt enterprise risk with a risk register and quantification.</p>
+        </article>
+        <article class="talk-card reveal" style="--delay: 240ms">
+          <div class="talk-meta"><span class="talk-event">Team</span></div>
+          <h3 class="talk-title">A team that grows</h3>
+          <p class="talk-abstract">Grew the security team from three to five, and run hiring, planning and performance reviews.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -229,8 +316,9 @@
     <div class="container">
       <div class="projects-header reveal">
         <div class="section-header">
-          <h2 class="section-title">Tools I've built<br/><span class="accent-text">for security teams.</span></h2>
-          <p class="section-sub">Public repositories &mdash; security automation that's actually useful.</p>
+          <p class="section-eyebrow">Open source</p>
+          <h2 class="section-title">Open-source<br/><span class="accent-text">security work.</span></h2>
+          <p class="section-sub">Security automation I've built or extended, then released for other teams to use.</p>
         </div>
         <a href="https://github.com/CyBirdSecurity" target="_blank" rel="noopener noreferrer" class="link-arrow" aria-label="View all repositories on GitHub">
           View all on GitHub
@@ -244,8 +332,8 @@
 
       <div class="projects-header reveal" style="margin-top: 4rem;">
         <div class="section-header">
-          <h2 class="section-title">Tools I've built<br/><span class="accent-text">for personal development.</span></h2>
-          <p class="section-sub">Certification study tools and learning resources.</p>
+          <h2 class="section-title">Study tools<br/><span class="accent-text">I built and share.</span></h2>
+          <p class="section-sub">Free certification prep I built while studying for my own exams, open to anyone preparing for the same ones.</p>
         </div>
       </div>
 
@@ -274,7 +362,8 @@
           <h2 class="library-card-title">A curated reading<br/><span class="accent-text">Library.</span></h2>
           <p class="library-card-desc">
             Every book I've read, organized by year and category, ranked against each other &mdash;
-            cybersecurity deep dives next to finance and leadership classics.
+            cybersecurity deep dives next to finance and leadership classics. Leadership favorites include
+            <em>Turn the Ship Around!</em>, <em>Working Backwards</em> and <em>Extreme Ownership</em>.
           </p>
           <a href="/library" class="btn btn-primary">
             Explore the Library
@@ -301,7 +390,7 @@
           </div>
         </div>
         <div class="library-card-left">
-          <p class="section-eyebrow">Reading &amp; Learning</p>
+          <p class="section-eyebrow">Cooking</p>
           <h2 class="library-card-title">A virtual<br/><span class="accent-text">cookbook.</span></h2>
           <p class="library-card-desc">
             Recipes I actually cook from, with a swipeable step-by-step cook mode &mdash;
@@ -338,10 +427,10 @@
           <div class="chart-card" aria-hidden="true">
             <div class="chart-head">
               <span class="chart-label">Dashboard</span>
-              <span class="health-badge"><span class="status-dot"></span>Live demo</span>
+              <span class="health-badge">Sample data</span>
             </div>
             <p class="chart-value">$284,510<span class="chart-value-delta">&#9650; 4.2%</span></p>
-            <p class="chart-caption">Net worth &mdash; 12 months</p>
+            <p class="chart-caption">Net worth &mdash; 12 months (sample data)</p>
             <svg width="100%" height="90" viewBox="0 0 320 90" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="myfiCardAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -425,7 +514,11 @@
       </p>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#about" class="footer-link">About</a>
-        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#built" class="footer-link">Impact</a>
+        <a href="#speaking" class="footer-link">Speaking</a>
+        <a href="#projects" class="footer-link">Open source</a>
+        <a href="/library" class="footer-link">Library</a>
+        <a href="/recipes" class="footer-link">Recipes</a>
         <a href="#contact" class="footer-link">Contact</a>
       </nav>
     </div>
