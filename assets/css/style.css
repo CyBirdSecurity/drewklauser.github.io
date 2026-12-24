@@ -1087,4 +1087,4 @@ strong { font-weight: 700; color: var(--c-text); }
 /* ── What I've built ──────────────────────────────────────────────────── */
 .built { background: var(--c-bg); padding-top: 72px; padding-bottom: 32px; }
 .built .section-header { margin-bottom: 40px; }
-.built-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.built-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
