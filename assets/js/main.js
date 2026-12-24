@@ -9,10 +9,10 @@ const SECURITY_REPOS = [
   {
     owner: 'CyBirdSecurity',
     repo:  'Claude-Security-Scanner',
-    badge: 'AI-Powered',
+    badge: 'AI · Extended',
     fallback: {
       name:        'Claude-Security-Scanner',
-      description: 'An AI-powered security scanner leveraging Claude to analyze codebases for vulnerabilities, misconfigurations, and security anti-patterns.',
+      description: 'Extended an open-source Claude security review GitHub Action with SARIF uploads and support for running in any workflow.',
       language:    'Python',
       stars:       0,
       forks:       0,
@@ -25,7 +25,7 @@ const SECURITY_REPOS = [
     badge: 'Supply Chain',
     fallback: {
       name:        'PinnR',
-      description: 'PinnR automatically resolves tags and branches to their exact commit SHAs and adds inline comments to preserve human-readable version information. Supply Chain Security!',
+      description: 'Pins tags and branches in CI/CD to their exact commit SHAs, with inline comments that keep the version readable. Closes a common supply-chain gap.',
       language:    'Shell',
       stars:       0,
       forks:       0,
@@ -232,14 +232,6 @@ function buildCard(config, data) {
             ${language}
           </span>
         ` : ''}
-        <span class="project-stat" title="${stars} stars">
-          ${starIcon()}
-          ${stars}
-        </span>
-        <span class="project-stat" title="${forks} forks">
-          ${forkIcon()}
-          ${forks}
-        </span>
       </div>
       ${hasLive ? `
         <div class="project-actions">
@@ -252,7 +244,7 @@ function buildCard(config, data) {
             ${githubIcon()}
           </a>
         </div>
-      ` : updated ? `<span class="project-updated" aria-label="Updated ${updated}">${updated}</span>` : ''}
+      ` : ''}
     </div>
   `;
 
@@ -279,15 +271,12 @@ async function renderRepoGroup(repos, gridId) {
   const grid = document.getElementById(gridId);
   if (!grid) return;
 
-  const results = await Promise.allSettled(
-    repos.map(cfg => fetchRepo(cfg.owner, cfg.repo))
-  );
-
+  // Cards use the curated text in the config above, not live GitHub data,
+  // so repo descriptions, star counts and "updated" dates never leak in.
   grid.innerHTML = '';
 
-  repos.forEach((cfg, i) => {
-    const data = results[i].status === 'fulfilled' ? results[i].value : null;
-    const card = buildCard(cfg, data);
+  repos.forEach((cfg) => {
+    const card = buildCard(cfg, null);
     grid.appendChild(card);
     observeCard(card);
   });
@@ -309,7 +298,7 @@ async function renderBooksReadStat() {
     .filter(Boolean);
   if (!els.length) return;
   try {
-    const res = await fetch('/library/books.yaml');
+    const res = await fetch('library/books.yaml');
     const text = await res.text();
     const raw = jsyaml.load(text);
     const finished = raw.books.filter(b => !b.in_progress).length;
