@@ -1311,3 +1311,12 @@ books:
     in_progress: false
     ranking: null
     notes: "3rd edition."
+
+  - title: "Your Retirement Sketchbook"
+    author: "Jamie P. Hopkins, Bonnie Treichel"
+    year_read: 2026
+    categories: [Finance]
+    medium: paperback
+    in_progress: false
+    ranking: null
+    notes: "125 Retirement Planning Lessons from Financial Experts."
