@@ -1272,7 +1272,7 @@ books:
     year_read: 2026
     categories: [Cybersecurity]
     medium: paperback
-    in_progress: true
+    in_progress: false
     ranking: null
     notes: ""
 
@@ -1320,3 +1320,12 @@ books:
     in_progress: false
     ranking: null
     notes: "125 Retirement Planning Lessons from Financial Experts."
+
+  - title: "Ultraproductive"
+    author: "Eric Partaker, Christian Poensgen"
+    year_read: 2026
+    categories: [Productivity]
+    medium: hardcover
+    in_progress: true
+    ranking: null
+    notes: "The 90-minute Method to Optimize Focus, Sleep, and Stress."
